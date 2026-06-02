@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Kalkee Growth Labs — Signal</title>
+<meta name="description" content="Kalkee Growth Labs — performance & affiliate marketing. Grow Faster. Succeed Together." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23a8741a'/%3E%3Cstop offset='1' stop-color='%23f2d488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='72' height='72' rx='16' fill='%23070f24'/%3E%3Cpath d='M18 14h8v44h-8z' fill='%23bcd4ef'/%3E%3Cpath d='M22 40C32 35 42 24 53 13' stroke='url(%23g)' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3Cpath d='M44 10 58 8 55 23z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070f24;--bg-2:#0b1733;--panel:rgba(255,255,255,.045);--panel-line:rgba(255,255,255,.1);
+  --ink:#eaf0fb;--ink-soft:#9fb0cc;--navy:#16365c;--gold:#d8aa4e;--gold-bright:#f0cd83;
+  --cyan:#5fd0e0;--cyan-soft:#8fdfeb;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 600px at 80% -5%,rgba(216,170,78,.14),transparent 60%),
+  radial-gradient(800px 600px at 0% 30%,rgba(95,208,224,.1),transparent 55%),
+  radial-gradient(700px 500px at 50% 110%,rgba(22,54,92,.6),transparent 60%)}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.015em}
+::selection{background:var(--gold);color:var(--bg)}
+.shell{width:min(94%,1200px);margin-inline:auto}
+.eyebrow{font-weight:600;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright);display:inline-flex;align-items:center;gap:.6em}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:none;background:var(--gold);color:#1a1206;font-family:inherit;font-weight:700;font-size:.88rem;padding:.85em 1.5em;border-radius:12px;transition:transform .35s var(--ease),box-shadow .35s;box-shadow:0 10px 30px -12px rgba(216,170,78,.7)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(216,170,78,.9)}
+.btn--g{background:transparent;color:var(--ink);border:1px solid var(--panel-line);box-shadow:none}
+.btn--g:hover{border-color:var(--gold);color:var(--gold-bright)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.glass{background:var(--panel);border:1px solid var(--panel-line);border-radius:20px;backdrop-filter:blur(8px)}
+
+/* progress rail */
+.rail{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:200}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);background:rgba(7,15,36,.6);border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
+.nav.s{border-bottom-color:var(--panel-line);background:rgba(7,15,36,.85)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand .mark{width:40px;height:40px}
+.brand .wm{font-family:"Fraunces";font-weight:600;font-size:1.2rem;color:var(--gold-bright)}
+.brand .wm b{color:var(--ink);font-weight:600}
+.brand .wm small{display:block;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-family:"Hanken Grotesk";font-weight:600;margin-top:1px}
+.links{display:flex;gap:1.7rem;list-style:none}
+.links a{font-size:.9rem;color:var(--ink-soft);transition:color .3s}.links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:.8rem}
+.nav-cta .lg{font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+.burger{display:none;background:none;border:none;color:var(--ink);width:40px;height:40px;cursor:pointer}.burger svg{width:26px;height:26px}
+
+/* HERO bento */
+.hero{padding:clamp(2.5rem,5vw,4.5rem) 0 clamp(2rem,4vw,3.5rem)}
+.hero-bento{display:grid;grid-template-columns:1.25fr 1fr;grid-auto-rows:auto;gap:1rem}
+.hero-main{padding:clamp(1.8rem,3vw,2.8rem);display:flex;flex-direction:column;justify-content:center}
+.hero-main h1{font-size:clamp(2.5rem,5.4vw,4.4rem);font-weight:400;margin:1.1rem 0 0}
+.hero-main h1 .it{font-style:italic;color:var(--cyan-soft)}
+.hero-main h1 .g{color:var(--gold-bright)}
+.hero-main p{color:var(--ink-soft);max-width:44ch;margin:1.2rem 0 1.8rem;font-size:1.06rem}
+.hero-row{display:flex;gap:.8rem;flex-wrap:wrap}
+.tile{padding:1.4rem 1.5rem;position:relative;overflow:hidden}
+.tile .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tile .v{font-family:"Fraunces";font-size:clamp(2rem,3.4vw,2.8rem);font-weight:500;line-height:1;margin-top:.5rem}
+.tile .v .s{color:var(--gold-bright);font-size:.55em}
+.tile.cyan .v{color:var(--cyan-soft)}.tile.gold .v{color:var(--gold-bright)}
+.tile .spark{position:absolute;right:0;bottom:0;left:0;height:34%;background:linear-gradient(180deg,transparent,rgba(95,208,224,.12));display:flex;align-items:flex-end;gap:4px;padding:0 1.2rem .9rem}
+.tile .spark i{flex:1;background:var(--cyan);opacity:.5;border-radius:2px 2px 0 0;transform-origin:bottom;transform:scaleY(.3)}
+.hero-side{display:grid;grid-template-rows:1fr 1fr;gap:1rem}
+.hero-side .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* trust ticker */
+.ticker{margin-top:1rem;overflow:hidden;border-radius:16px;border:1px solid var(--panel-line);background:var(--panel)}
+.ticker .t{display:flex;gap:2.6rem;width:max-content;animation:run 26s linear infinite;padding:.9rem 0;align-items:center}
+.ticker:hover .t{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.ticker .lab{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding-left:1.4rem}
+.ticker .lg{font-family:"Fraunces";font-weight:600;color:var(--ink);opacity:.5}
+
+/* SECTION */
+.sec{padding:clamp(3.5rem,7vw,6rem) 0}
+.head{max-width:60ch;margin-bottom:2.4rem}
+.head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:400;margin-top:.9rem}
+.head p{color:var(--ink-soft);margin-top:.9rem}
+
+/* ABOUT bento */
+.about-bento{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem}
+.about-bento .copy{padding:2rem}
+.about-bento .copy p{color:var(--ink-soft);margin-top:1rem;line-height:1.75}
+.about-bento .copy p .hl{color:var(--ink);font-weight:600}
+.about-bento .viz{padding:2rem;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,rgba(95,208,224,.08),rgba(216,170,78,.06))}
+.about-bento .viz .big{font-family:"Fraunces";font-size:3.4rem;font-weight:500;color:var(--gold-bright);line-height:1}
+.about-bento .viz .big .s{font-size:.5em}
+.about-bento .viz .lab{color:var(--ink-soft);font-size:.85rem}
+.about-bento .viz .bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:1.4rem}
+.about-bento .viz .bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--gold-bright),var(--gold));transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease)}
+.about-bento .viz .bars i:nth-child(even){background:linear-gradient(180deg,var(--cyan-soft),var(--cyan))}
+.about-bento.in .bars i{transform:scaleY(1)}
+
+/* SERVICES bento (varied sizes) */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.card{padding:1.8rem;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
+.card:hover{transform:translateY(-5px);border-color:rgba(216,170,78,.5)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,rgba(216,170,78,.12),transparent 50%);opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+.card .no{font-family:"Fraunces";font-style:italic;color:var(--gold-bright);font-size:.95rem}
+.card .ic{width:42px;height:42px;color:var(--cyan-soft);margin:1rem 0 .8rem}.card .ic svg{width:100%;height:100%;stroke-width:1.4}
+.card h3{font-size:1.3rem;font-weight:500}
+.card p{color:var(--ink-soft);font-size:.92rem;margin-top:.5rem}
+.c-wide{grid-column:span 4}.c-mid{grid-column:span 3}.c-sm{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.c-wide,.c-mid,.c-sm{grid-column:span 2}}
+
+/* WHY ticker band */
+.why{position:relative}
+.why .head{margin-bottom:1.6rem}
+.statband{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.statband .s{padding:1.8rem}
+.statband .s .n{font-family:"Fraunces";font-size:2.2rem;color:var(--gold-bright);font-weight:500}
+.statband .s h3{font-size:1.2rem;font-weight:500;margin:.5rem 0 .4rem}
+.statband .s p{color:var(--ink-soft);font-size:.9rem}
+@media(max-width:760px){.statband{grid-template-columns:1fr}}
+
+/* QUOTE */
+.quote{text-align:center;padding:clamp(3.5rem,7vw,6rem) 0}
+.quote blockquote{font-family:"Fraunces";font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.25;max-width:22ch;margin:0 auto}
+.quote blockquote .it{font-style:italic;color:var(--cyan-soft)}.quote blockquote .g{color:var(--gold-bright)}
+.quote .by{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:1.4rem}
+
+/* TESTIMONIALS scroll-snap */
+.tscroll{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.tscroll::-webkit-scrollbar{height:6px}.tscroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px}
+.tc{scroll-snap-align:start;flex:0 0 min(86%,420px);padding:2rem}
+.tc .st{color:var(--gold-bright);letter-spacing:.18em;margin-bottom:1rem}
+.tc q{font-family:"Fraunces";font-style:italic;font-size:1.16rem;line-height:1.5}
+.tc .who{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--panel-line)}
+.tc .who .av{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--gold-bright);display:grid;place-items:center;font-family:"Fraunces";font-weight:600}
+.tc .who .nm{font-weight:600}.tc .who .rl{color:var(--ink-soft);font-size:.82rem}
+
+/* FAQ + CONTACT bento */
+.fc-bento{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
+.faq-list{display:flex;flex-direction:column;gap:.7rem}
+.fitem{padding:0 1.4rem}
+.fq{width:100%;background:none;border:none;cursor:pointer;font-family:"Fraunces";font-size:1.05rem;font-weight:500;color:var(--ink);text-align:left;padding:1.1rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.fq .pm{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--panel-line);position:relative;transition:.35s}
+.fq .pm::before,.fq .pm::after{content:"";position:absolute;inset:0;margin:auto;background:var(--gold-bright);transition:.35s}
+.fq .pm::before{width:10px;height:1.6px}.fq .pm::after{width:1.6px;height:10px}
+.fitem.open .pm{background:var(--gold);border-color:var(--gold)}.fitem.open .pm::before,.fitem.open .pm::after{background:var(--bg)}.fitem.open .pm::after{height:0}
+.fa{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}.fa p{color:var(--ink-soft);font-size:.92rem;padding-bottom:1.1rem}
+.cpanel{padding:2rem}
+.cpanel h3{font-size:1.4rem;margin-bottom:.2rem}.cpanel .sub{color:var(--ink-soft);font-size:.9rem;margin-bottom:1.3rem}
+.crow{display:flex;gap:1rem;padding:.9rem 0;border-top:1px solid var(--panel-line);font-size:.92rem;color:var(--ink-soft)}
+.crow:last-of-type{border-bottom:1px solid var(--panel-line);margin-bottom:1.4rem}
+.crow .h{color:var(--gold-bright);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;width:90px;flex:0 0 auto}
+.crow a:hover{color:var(--ink)}
+.fld{margin-bottom:1rem}.fld label{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.35rem}
+.fld input,.fld textarea{width:100%;font-family:inherit;font-size:1rem;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--panel-line);border-radius:10px;padding:.75rem .9rem;transition:.3s;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,170,78,.18)}
+.fld.err input,.fld.err textarea{border-color:#e0796b}.fld .msg{display:none;font-size:.74rem;color:#e0796b;margin-top:.3rem}.fld.err .msg{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cpanel .btn{width:100%;justify-content:center}
+.fok{display:none;text-align:center;padding:1rem 0}.fok.show{display:block}.fok .ring{width:58px;height:58px;border-radius:14px;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:1.6rem;margin:0 auto 1rem}
+@media(max-width:900px){.hero-bento,.about-bento,.fc-bento{grid-template-columns:1fr}.hero-side{grid-template-rows:auto}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+
+/* FOOTER */
+.foot{padding:3rem 0 1.8rem;border-top:1px solid var(--panel-line);margin-top:2rem}
+.foot .grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--panel-line)}
+.foot p{color:var(--ink-soft);font-size:.9rem;margin-top:1rem;max-width:36ch}
+.foot h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:1rem;font-weight:700;font-family:"Hanken Grotesk"}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.foot a,.foot li{color:var(--ink-soft);font-size:.9rem}.foot a:hover{color:var(--gold-bright)}
+.foot .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding-top:1.5rem;font-size:.8rem;color:rgba(159,176,204,.7)}
+.foot .bot b{color:var(--ink)}
+@media(max-width:760px){.links,.nav-cta .lg{display:none}.burger{display:grid;place-items:center}.foot .grid{grid-template-columns:1fr}
+  .links.open{display:flex;position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;background:var(--bg);z-index:150}
+  .links.open a{font-family:"Fraunces";font-size:1.8rem;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body id="top">
+<div class="rail" id="rail"></div>
+
+<nav class="nav" id="nav">
+  <div class="shell in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 72 72" aria-hidden="true">
+        <defs><linearGradient id="ng" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a8741a"/><stop offset=".45" stop-color="#d6a443"/><stop offset="1" stop-color="#f2d488"/></linearGradient></defs>
+        <path d="M14 12h10v48H14z" fill="#bcd4ef"/><path d="M23 38 41 56a5 5 0 0 1-7 7L18 45z" fill="#7d9bc0"/>
+        <path d="M20 44C30 40 40 30 56 20" stroke="#5fd0e0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M20 40C31 35 41 24 53 13" stroke="url(#ng)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M44 10 58 8 55 23z" fill="url(#ng)"/>
+        <g fill="#f2d488"><path d="M50 30l1.4 3.2 3.2 1.4-3.2 1.4-1.4 3.2-1.4-3.2-3.2-1.4 3.2-1.4z"/></g>
+      </svg>
+      <span class="wm">Kalkee <b>Growth Labs</b><small>Grow Faster. Succeed Together.</small></span>
+    </a>
+    <ul class="links" id="links">
+      <li><a href="#about" onclick="cl()">About</a></li>
+      <li><a href="#services" onclick="cl()">Services</a></li>
+      <li><a href="#why" onclick="cl()">Why Us</a></li>
+      <li><a href="#faq" onclick="cl()">FAQ</a></li>
+      <li><a href="#contact" onclick="cl()">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="lg" href="https://login.kalkeegrowth.com/" target="_blank" rel="noopener">Login</a>
+      <a class="btn" href="https://login.kalkeegrowth.com/publishers/register" target="_blank" rel="noopener">Apply Now</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BENTO -->
+<section class="hero">
+  <div class="shell">
+    <div class="hero-bento">
+      <div class="hero-main glass reveal">
+        <span class="eyebrow">Performance &amp; Affiliate Marketing</span>
+        <h1>Scale revenue with <span class="it">performance</span> &amp; <span class="g">affiliate</span> marketing</h1>
+        <p>Data-driven campaigns, a global affiliate partner network, and ROI-focused growth systems — built to compound, not to guess.</p>
+        <div class="hero-row">
+          <a class="btn" href="https://login.kalkeegrowth.com/publishers/register" target="_blank" rel="noopener">Become a Publisher →</a>
+          <a class="btn btn--g" href="#contact">Book a Call</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="tile glass gold reveal"><div class="k">Avg. revenue lift</div><div class="v" data-c="312"><span class="vv">0</span><span class="s">%</span></div>
+          <div class="spark"><i style="--h:.3"></i><i style="--h:.5"></i><i style="--h:.4"></i><i style="--h:.7"></i><i style="--h:.6"></i><i style="--h:.9"></i><i style="--h:1"></i></div>
+        </div>
+        <div class="row2">
+          <div class="tile glass cyan reveal"><div class="k">Publishers</div><div class="v" data-c="2400"><span class="vv">0</span><span class="s">+</span></div></div>
+          <div class="tile glass reveal"><div class="k">Conversions</div><div class="v" data-c="48"><span class="vv">0</span><span class="s">M+</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker reveal">
+      <div class="t">
+        <span class="lab">Trusted by</span>
+        <span class="lg">Northbeam</span><span class="lg">Apex Insure</span><span class="lg">LeadForge</span><span class="lg">Summit CPA</span><span class="lg">Brightline</span><span class="lg">MetricRoot</span>
+        <span class="lab">Trusted by</span>
+        <span class="lg">Northbeam</span><span class="lg">Apex Insure</span><span class="lg">LeadForge</span><span class="lg">Summit CPA</span><span class="lg">Brightline</span><span class="lg">MetricRoot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT BENTO -->
+<section class="sec" id="about">
+  <div class="shell">
+    <div class="about-bento reveal">
+      <div class="copy glass">
+        <span class="eyebrow">About the lab</span>
+        <h2 style="margin-top:1rem">Problems solved with real systems</h2>
+        <p>We combine <span class="hl">performance marketing, creative strategy and advanced analytics</span> to help brands grow predictably — building revenue engines, not one-off campaigns.</p>
+        <p>Affiliate marketing, paid media, conversion funnels and high-converting assets — <span class="hl">instrumented and optimized continuously</span> for measurable results.</p>
+      </div>
+      <div class="viz glass">
+        <div><div class="big" data-c="312"><span class="vv">0</span><span class="s">%</span></div><div class="lab">Quarterly trajectory</div></div>
+        <div class="bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:60%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES BENTO -->
+<section class="sec" id="services">
+  <div class="shell">
+    <div class="head reveal"><span class="eyebrow">What we do</span><h2>A full-stack growth offering</h2><p>From first click to optimized conversion — delivered by specialists.</p></div>
+    <div class="bento">
+      <article class="card glass c-wide reveal"><div class="no">01</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h7v7"/></svg></div><h3>CPI Campaigns</h3><p>Cost-per-install campaigns engineered for quality installs and post-install retention — never vanity volume.</p></article>
+      <article class="card glass c-sm reveal"><div class="no">02</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5 15.5 16.5"/></svg></div><h3>Affiliate Marketing</h3><p>Earn on real, tracked actions.</p></article>
+      <article class="card glass c-sm reveal"><div class="no">03</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Global Publisher Network</h3><p>Vetted publishers, four geos.</p></article>
+      <article class="card glass c-mid reveal"><div class="no">04</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><path d="M5 8c0-2 2-3 7-3s7 1 7 3-2 3-7 3-7 1-7 3 2 3 7 3 7-1 7-3"/></svg></div><h3>Conversion Rate Optimization</h3><p>Testing funnels, creatives and pages to lift conversion and lower CPA.</p></article>
+      <article class="card glass c-mid reveal"><div class="no">05</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Website Development</h3><p>Fast, conversion-optimized sites that turn paid and affiliate traffic into revenue.</p></article>
+      <article class="card glass c-wide reveal"><div class="no">06</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 19l7-7-4-4-7 7-3 7z"/><path d="M11 7l4 4"/></svg></div><h3>Creative &amp; Ad Production</h3><p>High-converting banners, video and ad creative tailored to each campaign — yours or built by our team.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="shell">
+    <div class="head reveal"><span class="eyebrow">Why choose us</span><h2>Built to scale. Backed by performance.</h2></div>
+    <div class="statband">
+      <div class="s glass reveal"><div class="n">01</div><h3>Performance-Driven</h3><p>You pay for outcomes, tracked first click to conversion.</p></div>
+      <div class="s glass reveal"><div class="n">02</div><h3>Global Network</h3><p>Curated, manually-vetted publishers driving high-intent traffic.</p></div>
+      <div class="s glass reveal"><div class="n">03</div><h3>Data-Led</h3><p>Real-time dashboards keep budget on what actually works.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote"><div class="shell reveal">
+  <span class="eyebrow" style="justify-content:center">Philosophy</span>
+  <blockquote style="margin-top:1rem">We don't just run campaigns — we build <span class="it">revenue engines</span> that <span class="g">compound.</span></blockquote>
+  <div class="by">— Kalkee Growth Labs</div>
+</div></section>
+
+<!-- TESTIMONIALS scroll-snap -->
+<section class="sec" id="voices">
+  <div class="shell">
+    <div class="head reveal"><span class="eyebrow">Signal from partners</span><h2>What our partners say</h2></div>
+  </div>
+  <div class="shell">
+    <div class="tscroll reveal">
+      <div class="tc glass"><div class="st">★★★★★</div><q>Kalkee turned our affiliate channel into our highest-ROI line. The reporting is finally something I trust.</q><div class="who"><span class="av">DR</span><div><div class="nm">Dana Reyes</div><div class="rl">Head of Growth, Apex Insure</div></div></div></div>
+      <div class="tc glass"><div class="st">★★★★★</div><q>Approval was fast, payouts are on time, and the managers optimize alongside us. Best network we run.</q><div class="who"><span class="av">MK</span><div><div class="nm">Marcus Kane</div><div class="rl">Publisher, LeadForge</div></div></div></div>
+      <div class="tc glass"><div class="st">★★★★★</div><q>The creative and CRO work paid for itself in a quarter. CPA down, volume up — exactly the goal.</q><div class="who"><span class="av">SP</span><div><div class="nm">Sara Patel</div><div class="rl">CMO, Brightline Direct</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + CONTACT BENTO -->
+<section class="sec" id="faq">
+  <div class="shell">
+    <div class="head reveal"><span class="eyebrow">FAQ &amp; Contact</span><h2>Answers — and a direct line</h2></div>
+    <div class="fc-bento">
+      <div class="glass reveal" style="padding:.4rem 0"><div class="faq-list" id="faq"></div></div>
+      <div class="cpanel glass reveal" id="contact">
+        <h3>Start the conversation</h3><p class="sub">We reply within one business day.</p>
+        <div class="crow"><span class="h">Address</span><span>Aashray Pearl, Pale, Ambernath (E) 421501, Thane, India</span></div>
+        <div class="crow"><span class="h">Hours</span><span>Mon–Fri · 8am – 6pm IST</span></div>
+        <div class="crow"><span class="h">Contact</span><span><a href="tel:+919820713982">+91 98207 13982</a> · <a href="mailto:manissha@kalkeegrowth.com">manissha@kalkeegrowth.com</a></span></div>
+        <form id="cf" novalidate>
+          <div class="two"><div class="fld"><label>Full Name *</label><input name="fn" required><span class="msg">Enter your name.</span></div><div class="fld"><label>Contact No *</label><input name="ph" type="tel" required><span class="msg">Enter a phone number.</span></div></div>
+          <div class="fld"><label>Email *</label><input name="em" type="email" required><span class="msg">Enter a valid email.</span></div>
+          <div class="fld"><label>Message *</label><textarea name="ms" rows="3" required></textarea><span class="msg">Add a short message.</span></div>
+          <button class="btn" type="submit">Submit →</button>
+        </form>
+        <div class="fok" id="fok"><div class="ring">✓</div><h3>Thank you!</h3><p class="sub">Your message is on its way.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="grid">
+      <div>
+        <a class="brand" href="#top"><svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="fg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a8741a"/><stop offset="1" stop-color="#f2d488"/></linearGradient></defs><path d="M14 12h10v48H14z" fill="#bcd4ef"/><path d="M20 40C31 35 41 24 53 13" stroke="url(#fg2)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M44 10 58 8 55 23z" fill="url(#fg2)"/></svg><span class="wm">Kalkee <b>Growth Labs</b></span></a>
+        <p>Scaling brands through data-driven performance campaigns, a global affiliate network, and ROI-focused growth systems.</p>
+      </div>
+      <div><h4>Quick Links</h4><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#why">Why Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:accounts@kalkeegrowth.com">accounts@kalkeegrowth.com</a></li><li><a href="tel:+919820713982">+91 98207 13982</a></li><li><a href="https://login.kalkeegrowth.com/" target="_blank" rel="noopener">Affiliate Login</a></li><li><a href="https://www.linkedin.com/company/kalkee-growth-labs/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="bot"><span>© 2026 <b>Kalkee Growth Labs.</b> All rights reserved.</span><span>A venture operated by <b>Shresth Incorporation.</b></span></div>
+  </div>
+</footer>
+
+<script>
+function cl(){document.getElementById('links').classList.remove('open')}
+const faqs=[
+ ["What is affiliate marketing?","A performance-based model where affiliates earn commission for driving qualified traffic or sales."],
+ ["How do I earn from your campaigns?","You earn when users complete tracked actions through your unique links — leads, quotes, co-reg sign-ups."],
+ ["What offers do you provide?","Auto Insurance, Final Expense, Coreg links and general CPA offers like form-fills and email submits."],
+ ["How can I track performance?","Once approved, our dashboard shows clicks, conversions and earnings in real time."],
+ ["How often are payments made?","Weekly, bi-weekly or monthly via PayPal, ACH or bank transfer."],
+ ["What geos are supported?","Primarily U.S., with select campaigns in Canada, Australia and the UK."],
+ ["Do I need a website?","No — email, social, native, search or SMS all work, per each campaign's rules."],
+ ["What is the approval process?","Every application is manually reviewed for quality and compliance."]
+];
+const fb=document.getElementById('faq');
+faqs.forEach(([q,a])=>{const el=document.createElement('div');el.className='fitem';el.innerHTML=`<button class="fq">${q}<span class="pm"></span></button><div class="fa"><p>${a}</p></div>`;fb.appendChild(el)});
+fb.addEventListener('click',e=>{const b=e.target.closest('.fq');if(!b)return;const it=b.parentElement,fa=it.querySelector('.fa');const o=it.classList.toggle('open');fa.style.maxHeight=o?fa.scrollHeight+'px':0});
+
+const nav=document.getElementById('nav'),rail=document.getElementById('rail');
+addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>20);const h=document.documentElement;rail.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal,.about-bento').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,t=+el.dataset.c,v=el.querySelector('.vv'),t0=performance.now();const st=x=>{const p=Math.min((x-t0)/1400,1),e=1-Math.pow(1-p,3);v.textContent=Math.round(t*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);cio.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-c]').forEach(el=>cio.observe(el));
+
+// animate sparkline bars
+document.querySelectorAll('.spark i').forEach((b,i)=>{setTimeout(()=>b.style.transition='transform .6s var(--ease)',0);const h=getComputedStyle(b).getPropertyValue('--h');setTimeout(()=>b.style.transform='scaleY('+h+')',300+i*70)});
+
+const cf=document.getElementById('cf');
+cf.addEventListener('submit',e=>{e.preventDefault();let ok=true;cf.querySelectorAll('input,textarea').forEach(f=>{const w=f.closest('.fld');let v=f.value.trim()!=='';if(f.type==='email')v=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value.trim());w.classList.toggle('err',!v);if(!v)ok=false});if(!ok)return;cf.style.display='none';document.getElementById('fok').classList.add('show')});
+cf.querySelectorAll('input,textarea').forEach(f=>f.addEventListener('input',()=>f.closest('.fld').classList.remove('err')));
+</script>
+</body>
+</html>
