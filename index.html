@@ -19,7 +19,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;background:
   radial-gradient(900px 600px at 80% -5%,rgba(216,170,78,.14),transparent 60%),
   radial-gradient(800px 600px at 0% 30%,rgba(95,208,224,.1),transparent 55%),
   radial-gradient(700px 500px at 50% 110%,rgba(22,54,92,.6),transparent 60%)}
@@ -33,7 +33,8 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(216,170,78,.9)}
 .btn--g{background:transparent;color:var(--ink);border:1px solid var(--panel-line);box-shadow:none}
 .btn--g:hover{border-color:var(--gold);color:var(--gold-bright)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
+.reveal-ready .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal-ready .reveal.in{opacity:1;transform:none}
 .glass{background:var(--panel);border:1px solid var(--panel-line);border-radius:20px;backdrop-filter:blur(8px)}
 
 /* progress rail */
@@ -105,7 +106,7 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
 .card{padding:1.8rem;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
 .card:hover{transform:translateY(-5px);border-color:rgba(216,170,78,.5)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 0,rgba(216,170,78,.12),transparent 50%);opacity:0;transition:opacity .4s}
+.card::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 80% 0,rgba(216,170,78,.12),transparent 50%);opacity:0;transition:opacity .4s}
 .card:hover::after{opacity:1}
 .card .no{font-family:"Fraunces";font-style:italic;color:var(--gold-bright);font-size:.95rem}
 .card .ic{width:42px;height:42px;color:var(--cyan-soft);margin:1rem 0 .8rem}.card .ic svg{width:100%;height:100%;stroke-width:1.4}
@@ -146,7 +147,7 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
 .fitem{padding:0 1.4rem}
 .fq{width:100%;background:none;border:none;cursor:pointer;font-family:"Fraunces";font-size:1.05rem;font-weight:500;color:var(--ink);text-align:left;padding:1.1rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:center}
 .fq .pm{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--panel-line);position:relative;transition:.35s}
-.fq .pm::before,.fq .pm::after{content:"";position:absolute;inset:0;margin:auto;background:var(--gold-bright);transition:.35s}
+.fq .pm::before,.fq .pm::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;margin:auto;background:var(--gold-bright);transition:.35s}
 .fq .pm::before{width:10px;height:1.6px}.fq .pm::after{width:1.6px;height:10px}
 .fitem.open .pm{background:var(--gold);border-color:var(--gold)}.fitem.open .pm::before,.fitem.open .pm::after{background:var(--bg)}.fitem.open .pm::after{height:0}
 .fa{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}.fa p{color:var(--ink-soft);font-size:.92rem;padding-bottom:1.1rem}
@@ -176,7 +177,7 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
 .foot .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding-top:1.5rem;font-size:.8rem;color:rgba(159,176,204,.7)}
 .foot .bot b{color:var(--ink)}
 @media(max-width:760px){.links,.nav-cta .lg{display:none}.burger{display:grid;place-items:center}.foot .grid{grid-template-columns:1fr}
-  .links.open{display:flex;position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;background:var(--bg);z-index:150}
+  .links.open{display:flex;position:fixed;top:0;left:0;right:0;bottom:0;flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;background:var(--bg);z-index:150}
   .links.open a{font-family:"Fraunces";font-size:1.8rem;color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -317,7 +318,7 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
   <div class="shell">
     <div class="head reveal"><span class="eyebrow">FAQ &amp; Contact</span><h2>Answers — and a direct line</h2></div>
     <div class="fc-bento">
-      <div class="glass reveal" style="padding:.4rem 0"><div class="faq-list" id="faq"></div></div>
+      <div class="glass reveal" style="padding:.4rem 0"><div class="faq-list" id="faqList"></div></div>
       <div class="cpanel glass reveal" id="contact">
         <h3>Start the conversation</h3><p class="sub">We reply within one business day.</p>
         <div class="crow"><span class="h">Address</span><span>Aashray Pearl, Pale, Ambernath (E) 421501, Thane, India</span></div>
@@ -350,6 +351,12 @@ h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.0
 </footer>
 
 <script>
+// --- compatibility setup for older mobile webviews ---
+if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}
+if(window.Element&&!Element.prototype.matches){Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector;}
+if(window.Element&&!Element.prototype.closest){Element.prototype.closest=function(s){var el=this;while(el){if(el.matches&&el.matches(s))return el;el=el.parentElement;}return null;};}
+var HAS_IO=('IntersectionObserver'in window);
+if(HAS_IO){document.documentElement.classList.add('reveal-ready');}
 function cl(){document.getElementById('links').classList.remove('open')}
 const faqs=[
  ["What is affiliate marketing?","A performance-based model where affiliates earn commission for driving qualified traffic or sales."],
@@ -361,18 +368,24 @@ const faqs=[
  ["Do I need a website?","No — email, social, native, search or SMS all work, per each campaign's rules."],
  ["What is the approval process?","Every application is manually reviewed for quality and compliance."]
 ];
-const fb=document.getElementById('faq');
+const fb=document.getElementById('faqList');
 faqs.forEach(([q,a])=>{const el=document.createElement('div');el.className='fitem';el.innerHTML=`<button class="fq">${q}<span class="pm"></span></button><div class="fa"><p>${a}</p></div>`;fb.appendChild(el)});
 fb.addEventListener('click',e=>{const b=e.target.closest('.fq');if(!b)return;const it=b.parentElement,fa=it.querySelector('.fa');const o=it.classList.toggle('open');fa.style.maxHeight=o?fa.scrollHeight+'px':0});
 
 const nav=document.getElementById('nav'),rail=document.getElementById('rail');
 addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>20);const h=document.documentElement;rail.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.14});
+if(HAS_IO){
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal,.about-bento').forEach(el=>io.observe(el));
+}
 
+if(HAS_IO){
 const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,t=+el.dataset.c,v=el.querySelector('.vv'),t0=performance.now();const st=x=>{const p=Math.min((x-t0)/1400,1),e=1-Math.pow(1-p,3);v.textContent=Math.round(t*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);cio.unobserve(el)}),{threshold:.6});
 document.querySelectorAll('[data-c]').forEach(el=>cio.observe(el));
+}else{
+document.querySelectorAll('[data-c]').forEach(el=>{var v=el.querySelector('.vv');if(v)v.textContent=(+el.dataset.c).toLocaleString('en-US');});
+}
 
 // animate sparkline bars
 document.querySelectorAll('.spark i').forEach((b,i)=>{setTimeout(()=>b.style.transition='transform .6s var(--ease)',0);const h=getComputedStyle(b).getPropertyValue('--h');setTimeout(()=>b.style.transform='scaleY('+h+')',300+i*70)});
